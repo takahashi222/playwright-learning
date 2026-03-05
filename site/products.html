@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>商品列表 | 三阶段实战站点</title>
+    <link rel="stylesheet" href="/assets/css/main.css" />
+    <!-- 这一行负责加载全站通用样式，让页面有布局和颜色。 -->
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="topbar-home" href="/">返回首页</a>
+      <!-- 返回首页链接，点击后会跳回站点根路径 / -->
+
+      <h1>商品列表</h1>
+      <!-- 页面主标题，给用户和搜索引擎看的语义信息。 -->
+
+      <p id="status-message" class="status">准备加载商品数据...</p>
+      <!-- 状态文本由 main.js 动态修改：加载中 / 加载完成 / 加载失败。 -->
+    </header>
+
+    <main class="panel">
+      <div id="product-list" class="product-grid" aria-live="polite"></div>
+      <!-- 商品卡片容器：render-products.js 会把卡片 HTML 插到这里。 -->
+
+      <p id="empty-message" class="empty-message is-hidden">
+        当前没有商品数据，请检查 API 或静态数据。
+      </p>
+      <!-- 当数据为空时，移除 is-hidden 类名就会显示这段提示。 -->
+    </main>
+
+    <script src="/assets/js/products.js"></script>
+    <!-- 先加载静态商品数据脚本，向 window.STATIC_PRODUCTS 暴露兜底数据。 -->
+
+    <script type="module" src="/assets/js/main.js"></script>
+    <!-- 再加载模块入口 main.js，启动“取数据 + 渲染页面”流程。 -->
+  </body>
+</html>
